@@ -1,0 +1,114 @@
+# .gitignore — CryptoPulse
+# Archivo que indica a Git qué archivos/carpetas debe IGNORAR.
+# Una línea por patrón. Los comentarios empiezan con #.
+
+# ==========================================
+# Entornos virtuales de Python
+# ==========================================
+# El venv es ESPECÍFICO de cada máquina y SO. NUNCA subir a Git.
+# Quien clone el repo crea su propio venv localmente.
+.venv/
+venv/
+env/
+ENV/
+
+# ==========================================
+# Python: bytecode, caches y artefactos
+# ==========================================
+# Python crea __pycache__/ con archivos .pyc compilados.
+# Son regenerables automáticamente — basura para Git.
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribución y empaquetado (cuando publiques a PyPI algún día)
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+
+# ==========================================
+# Variables de entorno y SECRETOS
+# ==========================================
+# Archivos .env contienen API keys, passwords, tokens.
+# NUNCA subir a Git. Si subes uno a un repo público,
+# bots automatizados los encuentran en MINUTOS y los explotan.
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+secrets/
+credentials/
+
+# ==========================================
+# Datos del proyecto
+# ==========================================
+# La carpeta data/ es para datos locales (CSV, SQLite, JSON).
+# Puede pesar GB y/o contener información sensible. NUNCA a Git.
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.csv
+*.parquet
+*.feather
+
+# Excepción: datos de ejemplo pequeños SÍ los versionamos
+!data/sample/
+
+# ==========================================
+# IDEs y editores (configuración personal)
+# ==========================================
+# .vscode/ contiene tu configuración PERSONAL (interpretador,
+# colores). No la imponemos a otros desarrolladores.
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ==========================================
+# Jupyter notebooks (caches)
+# ==========================================
+.ipynb_checkpoints/
+
+# ==========================================
+# Tests, linters, type checkers (caches)
+# ==========================================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+
+# ==========================================
+# Logs y archivos temporales
+# ==========================================
+*.log
+logs/
+*.tmp
+*.bak
+
+# ==========================================
+# Archivos del sistema operativo
+# ==========================================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS (por si colaboradores futuros usan Mac)
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+.directory
+.Trash-*

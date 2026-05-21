@@ -1,0 +1,5 @@
+# Python dependencies for CryptoPulse
+# Format: package==version (pinned for reproducibility)
+#
+# This file is empty in Phase 0 (project scaffolding).
+# Dependencies will be added starting in Phase 1 (CoinGecko API ETL).

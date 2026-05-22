@@ -25,8 +25,6 @@ Opcionalmente: 🔗 enlaces o recursos que te ayudaron.
 
 ### 🛠️ Qué hice esta semana
 
-### 🛠️ Qué hice esta semana
-
 Esta semana monté desde cero el entorno de desarrollo para todo el bootcamp y publiqué mi primer repo profesional en GitHub.
 
 **Configuración base**: detecté que mi Python 3.14 era demasiado nuevo para el stack del bootcamp (dbt y PySpark aún no lo soportan), así que instalé Python 3.12.10 en paralelo usando el `py launcher` para alternar entre ambas sin contaminar el PATH. Instalé también Git 2.54.0 configurando con detalle las 14 pantallas del wizard (editor por defecto VSCode, rama `main`, line endings cross-platform, autenticación moderna con Git Credential Manager).
@@ -47,15 +45,11 @@ Esta semana monté desde cero el entorno de desarrollo para todo el bootcamp y p
 
 ### 🤔 Qué me costó o no entendí del todo
 
-### 🤔 Qué me costó o no entendí del todo
-
 **El modelo de 3 zonas de Git.** Entendí los nombres (working directory, staging area, repository) pero todavía no sé cuándo tendría una situación donde NO quiero hacer `git add .` sino solo `git add archivo_especifico`. Necesito un ejemplo donde la utilidad del staging se vuelva obvia.
 
 **Por qué hubo que cambiar la Execution Policy.** Sé que era para permitir ejecutar `Activate.ps1`, pero no entendí qué problema de seguridad resuelve esa restricción. Si Windows bloquea scripts por defecto, ¿cuál es el ataque que está tratando de prevenir?
 
 **La sintaxis de las tablas Markdown.** Sé escribir los pipes y separadores, pero las opciones de alineación con `:` y la formación correcta de tablas anchas me siguen costando.
-
-### ❓ Pregunta abierta para la próxima semana
 
 ### ❓ Pregunta abierta para la próxima semana
 

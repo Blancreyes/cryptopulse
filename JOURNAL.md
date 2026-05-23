@@ -57,22 +57,63 @@ Esta semana monté desde cero el entorno de desarrollo para todo el bootcamp y p
 
 ### 🔗 Recursos útiles
 
+**Visitados durante el setup:**
+- [Python 3.12.10 release](https://www.python.org/downloads/release/python-31210/)
+- [Git for Windows](https://git-scm.com/download/win)
+- [Mi repo cryptopulse](https://github.com/Blancreyes/cryptopulse)
+
+**Para profundizar:**
+- [Conventional Commits spec](https://www.conventionalcommits.org/)
+- [Markdown Guide cheat sheet](https://www.markdownguide.org/cheat-sheet/)
+- [Python venv docs](https://docs.python.org/3/library/venv.html)
+
 ---
 
 ## 📅 Semana 2 — Python intermedio I: módulos, paquetes, imports, type hints
 
-**Fechas**: __ — __  
-**Horas dedicadas**: __
+**Fechas**: 22/05/2026 — 23/05/2026  
+**Horas dedicadas**: 4
 
 ### 🛠️ Qué hice esta semana
 
+Esta semana di el salto de "ejecutar scripts sueltos" a entender cómo se organiza un proyecto Python real con múltiples archivos que se comunican entre sí. Construí un mini-proyecto (`week2-modules`) en un sandbox separado del repo principal de CryptoPulse para no contaminar el portfolio con experimentos.
+
+**Módulos e imports básicos**: empecé creando dos archivos sueltos, `mate.py` (con funciones `sumar` y `restar`) y `calculadora.py` (que importa desde mate y usa sus funciones). Ejecuté `mate.py` directamente y descubrí que no producía output — eso me dejó claro la diferencia entre **definir** funciones y **ejecutarlas**. Un módulo de Python es una "biblioteca" de definiciones reutilizables, no un script de instrucciones.
+
+**Paquetes y `__init__.py`**: refactoricé el mini-proyecto a una estructura con dos paquetes: `operaciones/` (con `aritmetica.py` y `geometria.py`) y `presentacion/` (con `formato.py`). Cada carpeta tiene su `__init__.py` vacío, que es el archivo "mágico" que convierte una carpeta en paquete Python. Aprendí la sintaxis de dot notation: `from operaciones.aritmetica import sumar, restar`.
+
+**El patrón `if __name__ == "__main__":`**: hice un mini-experimento añadiendo `print(f"__name__ = {__name__}")` a `aritmetica.py` y ejecuté el archivo de dos formas (directamente y vía import desde calculadora). Vi con mis ojos cómo `__name__` toma valores distintos según el contexto. Después apliqué el patrón profesional para que cada módulo tenga su demo que solo se ejecuta cuando se lanza directamente.
+
+**Type hints y Pylance**: añadí type hints (`a: int | float`, `-> str`) a todas las funciones del proyecto. Activé Pylance type checking en modo `basic` y vi en directo cómo VSCode subraya errores de tipo antes de ejecutar el código. Hice también el experimento de probar `"hola" + "mundo"` en el REPL para entender por qué Python no protege por defecto contra tipos incorrectos.
+
+**Entregable cumplido**: 3 módulos en 2 paquetes, importándose entre sí, con type hints en todas las funciones, y patrón `__main__` aplicado.
+
 ### 💡 Qué entendí por primera vez
+
+**La diferencia entre definir y ejecutar**. Hasta esta semana pensaba que "correr un archivo .py" significaba siempre ver output. Ahora entiendo que un archivo puede ser solo definiciones reutilizables (un módulo) o un punto de entrada que orquesta lógica (un script). Esa distinción cambia cómo organizo el código.
+
+**Por qué los type hints son metadatos, no validación**. Esto me sorprendió mucho. Esperaba que Python lanzara un error al pasar tipos incorrectos, pero no — los type hints son anotaciones que las herramientas (Pylance, mypy) usan para avisar, pero Python en sí no las verifica en runtime. Eso es Python siendo dinámico por diseño.
+
+**El patrón orquestador**. Después de refactorizar, `calculadora.py` no contiene lógica de cálculo ni de formato — solo coordina. La lógica vive en los paquetes. Esa separación de responsabilidades es lo que hace que un proyecto pueda escalar sin volverse caótico.
 
 ### 🤔 Qué me costó o no entendí del todo
 
+**El propósito real de `__init__.py` vacío**. Entiendo que su presencia convierte una carpeta en paquete, pero no termino de tener intuición sobre cuándo y por qué se le añade contenido. La explicación dice "para controlar qué se exporta", pero no he visto un caso concreto donde lo use.
+
+**La sintaxis multi-línea de funciones con type hints largos**. Visualmente la entiendo (cada parámetro en su línea, trailing comma, paréntesis cerrando a indentación cero), pero todavía no es automática para mí — la tengo que copiar mirando el patrón.
+
+**`int | float` vs `float` cuando hay numeric tower**. Mencionaste que técnicamente `float` aceptaría `int` por subclase virtual, pero usamos `int | float` para ser explícitos. La intuición sobre cuándo ser explícito y cuándo confiar en el numeric tower aún no la tengo clara.
+
 ### ❓ Pregunta abierta para la próxima semana
 
+En Semana 3 vamos a ver clases. Vengo arrastrando una duda desde antes: si los módulos ya me permiten agrupar funciones y los paquetes me permiten agrupar módulos, ¿cuándo merece la pena crear una clase en vez de añadir más funciones a un módulo? ¿Qué problema resuelve una clase que un módulo no?
+
 ### 🔗 Recursos útiles
+
+- [PEP 8 — Style Guide for Python Code](https://peps.python.org/pep-0008/)
+- [PEP 484 — Type Hints](https://peps.python.org/pep-0484/)
+- [Python docs: Modules](https://docs.python.org/3/tutorial/modules.html)
+- [Pylance documentation](https://github.com/microsoft/pylance-release)
 
 ---
 
